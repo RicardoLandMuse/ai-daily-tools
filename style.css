@@ -1,0 +1,29 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1a1a1a;line-height:1.6}
+header{background:#111;color:#fff;padding:28px 20px 22px}
+header .wrap{max-width:760px;margin:0 auto}
+header h1{font-size:24px;letter-spacing:.5px}
+header p{color:#bbb;font-size:14px;margin-top:6px}
+nav{max-width:760px;margin:0 auto;padding:14px 20px 0;display:flex;gap:8px}
+nav a{display:inline-block;padding:7px 16px;border-radius:999px;background:#fff;border:1px solid #ddd;color:#333;text-decoration:none;font-size:14px}
+nav a.active{background:#111;color:#fff;border-color:#111}
+main{max-width:760px;margin:0 auto;padding:18px 20px 40px}
+.date{font-size:13px;color:#888;margin-bottom:14px}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card h2{font-size:18px;margin-bottom:8px}
+.card h2 .num{display:inline-block;background:#111;color:#fff;border-radius:6px;font-size:13px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.card p{font-size:15px;color:#333}
+.card .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13px}
+.card .meta .china{background:#eef7ee;color:#2a6b2a;border-radius:6px;padding:3px 9px}
+.card .meta a{color:#2563eb;text-decoration:none}
+.note{font-size:13px;color:#888;margin-top:18px}
+.tool{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.tool h2{font-size:17px;margin-bottom:10px}
+.tool textarea,.tool input[type=text]{width:100%;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:14px;font-family:inherit;margin-bottom:10px}
+.tool textarea{min-height:90px;resize:vertical}
+.tool .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tool button{border:1px solid #111;background:#111;color:#fff;border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer}
+.tool button.ghost{background:#fff;color:#111}
+.tool .out{font-size:14px;white-space:pre-wrap;word-break:break-all;background:#f6f7f9;border-radius:8px;padding:10px;min-height:40px}
+.tool label{font-size:13px;color:#666;display:block;margin-bottom:4px}
+footer{max-width:760px;margin:0 auto;padding:0 20px 30px;font-size:13px;color:#999}
