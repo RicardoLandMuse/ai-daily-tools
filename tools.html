@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具小站</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap">
+<h1>工具小站</h1>
+<p>几个顺手的小工具，全部在浏览器里算，不上传任何内容。</p>
+</div></header>
+<nav>
+<a href="/">今日 5 条</a>
+<a href="/tools" class="active">工具小站</a>
+</nav>
+<main>
+
+<section class="tool">
+<h2>JSON 格式化</h2>
+<textarea id="jsonIn" placeholder="粘贴 JSON，例如 {&quot;a&quot;:1}"></textarea>
+<div class="row">
+<button onclick="fmtJson()">格式化</button>
+<button class="ghost" onclick="minJson()">压缩</button>
+<button class="ghost" onclick="copyOut('jsonOut')">复制结果</button>
+</div>
+<div class="out" id="jsonOut"></div>
+</section>
+
+<section class="tool">
+<h2>Base64 编解码</h2>
+<textarea id="b64In" placeholder="输入要编码或解码的文字"></textarea>
+<div class="row">
+<button onclick="b64e()">编码</button>
+<button class="ghost" onclick="b64d()">解码</button>
+<button class="ghost" onclick="copyOut('b64Out')">复制结果</button>
+</div>
+<div class="out" id="b64Out"></div>
+</section>
+
+<section class="tool">
+<h2>时间戳转换</h2>
+<label>时间戳（秒或毫秒）</label>
+<input type="text" id="tsIn" placeholder="例如 1796546241">
+<div class="row">
+<button onclick="tsToDate()">转成日期</button>
+<button class="ghost" onclick="dateToTs()">现在的时间戳</button>
+<button class="ghost" onclick="copyOut('tsOut')">复制结果</button>
+</div>
+<div class="out" id="tsOut"></div>
+</section>
+
+<section class="tool">
+<h2>随机密码</h2>
+<div class="row">
+<label style="align-self:center">长度</label>
+<input type="text" id="pwLen" value="16" style="width:70px">
+<button onclick="genPw()">生成</button>
+<button class="ghost" onclick="copyOut('pwOut')">复制结果</button>
+</div>
+<div class="out" id="pwOut"></div>
+</section>
+
+</main>
+<footer>全部在本地计算，不联网、不存数据 · 部署在 Render 免费档</footer>
+<script>
+function copyOut(id){
+  const t = document.getElementById(id).textContent;
+  if(!t) return;
+  navigator.clipboard.writeText(t);
+}
+function fmtJson(){
+  const out = document.getElementById('jsonOut');
+  try { out.textContent = JSON.stringify(JSON.parse(document.getElementById('jsonIn').value), null, 2); }
+  catch(e){ out.textContent = '解析失败：' + e.message; }
+}
+function minJson(){
+  const out = document.getElementById('jsonOut');
+  try { out.textContent = JSON.stringify(JSON.parse(document.getElementById('jsonIn').value)); }
+  catch(e){ out.textContent = '解析失败：' + e.message; }
+}
+function b64e(){
+  document.getElementById('b64Out').textContent =
+    btoa(unescape(encodeURIComponent(document.getElementById('b64In').value)));
+}
+function b64d(){
+  const out = document.getElementById('b64Out');
+  try { out.textContent = decodeURIComponent(escape(atob(document.getElementById('b64In').value.trim()))); }
+  catch(e){ out.textContent = '解码失败：不是有效的 Base64'; }
+}
+function tsToDate(){
+  const out = document.getElementById('tsOut');
+  let v = Number(document.getElementById('tsIn').value.trim());
+  if(!v){ out.textContent = '请输入时间戳'; return; }
+  if(v < 1e12) v = v * 1000;
+  const d = new Date(v);
+  out.textContent = isNaN(d) ? '无效的时间戳' : d.toLocaleString('zh-CN', {hour12:false}) + '（本地时间）';
+}
+function dateToTs(){
+  const now = Date.now();
+  document.getElementById('tsIn').value = Math.floor(now / 1000);
+  document.getElementById('tsOut').textContent = '秒：' + Math.floor(now/1000) + '\n毫秒：' + now;
+}
+function genPw(){
+  const len = Math.max(4, parseInt(document.getElementById('pwLen').value) || 16);
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+  const arr = new Uint32Array(len);
+  crypto.getRandomValues(arr);
+  let s = '';
+  for(let i = 0; i < len; i++) s += chars[arr[i] % chars.length];
+  document.getElementById('pwOut').textContent = s;
+}
+</script>
+</body>
+</html>

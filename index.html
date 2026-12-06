@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 编程 Agent 今日 5 条</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap">
+<h1>AI 编程 Agent 今日 5 条</h1>
+<p>每天 5 条编程 Agent 的新动态，只看有用的。</p>
+</div></header>
+<nav>
+<a href="/" class="active">今日 5 条</a>
+<a href="/tools">工具小站</a>
+</nav>
+<main>
+<p class="date" id="date"></p>
+<div id="list"></div>
+<p class="note" id="note"></p>
+</main>
+<footer>内容由 Muse 每日整理 · 部署在 Render 免费档</footer>
+<script>
+fetch('/news.json').then(r => r.json()).then(d => {
+  document.getElementById('date').textContent = d.date + ' · ' + d.title;
+  document.getElementById('note').textContent = d.note;
+  document.getElementById('list').innerHTML = d.items.map((it, i) =>
+    '<article class="card"><h2><span class="num">' + (i + 1) + '</span>' + it.title + '</h2>' +
+    '<p>' + it.summary + '</p>' +
+    '<div class="meta"><span class="china">在中国能用吗：' + it.china + '</span>' +
+    '<a href="' + it.source + '" target="_blank" rel="noopener">来源：' + it.source_name + ' ↗</a></div></article>'
+  ).join('');
+});
+</script>
+</body>
+</html>
